@@ -29,6 +29,27 @@ public class Deck
                     new Card(rank, suit))
         ));
     }
+    //me - adding the shuffle method
+    public void Shuffle()
+{
+    var cards = _stackOfCards.ToList();
+
+    for (int i = cards.Count - 1; i > 0; i--)
+    {
+        int j = Random.Shared.Next(0, i + 1);
+
+        Card temp = cards[i];
+        cards[i] = cards[j];
+        cards[j] = temp;
+    }
+
+    _stackOfCards.Clear();
+
+    for (int i = cards.Count - 1; i >= 0; i--)
+    {
+        _stackOfCards.Push(cards[i]);
+    }
+}
 
     /// <summary>
     /// The number of remaining cards in the deck
