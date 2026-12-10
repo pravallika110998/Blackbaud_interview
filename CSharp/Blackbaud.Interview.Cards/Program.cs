@@ -13,7 +13,20 @@ public static class Program
         var deck = Deck.NewDeck();
 
         // TODO: shuffle the deck
-        Console.WriteLine("Shuffling...");
+       // Console.WriteLine("Shuffling..."); me //me
+        Console.Write("Enter number of times to shuffle: ");
+
+            if (!int.TryParse(Console.ReadLine(), out int shuffleCount)
+                || shuffleCount < 0)
+            {
+                Console.WriteLine("Please enter a valid non-negative number.");
+                return;
+            }
+            
+            for (int i = 0; i < shuffleCount; i++)
+            {
+                deck.Shuffle();
+            }
 
         // Deal all the cards
         while (!deck.Empty)
